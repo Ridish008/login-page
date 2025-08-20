@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login Form</title>
+  <script src="https://unpkg.com/html5-qrcode"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+    }
+
+    .company-header {
+      background-color: #004080;
+      color: white;
+      padding: 20px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: calc(100vh - 80px);
+      padding: 20px;
+    }
+
+    #qr-reader {
+      width: 300px;
+      margin-bottom: 20px;
+    }
+
+    form {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+
+    input[type="submit"] {
+      padding: 10px 20px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    input[type="submit"]:hover {
+      background-color: #45a049;
+    }
+
+    #product-info {
+      display: none;
+      margin-top: 20px;
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+  </style>
+</head>
+<body>
+  <div class="company-header">M.N Auto Technologies Pvt Ltd</div>
+
+  <div class="container">
+    <div id="qr-reader"></div>
+
+    <form onsubmit="handleLogin(event)">
+      <h2>Login</h2>
+      <label for="username">Username:</label><br>
+      <input type="text" id="username" name="username" required><br>
+
+      <label for="password">Password:</label><br>
+      <input type="password" id="password" name="password" required><br>
+
+      <input type="submit" value="Login">
+    </form>
+
+    <div id="product-info">
+      <h3>Product Details</h3>
+      <p><strong>Part Code:</strong> <span id="part-code">---</span></p>
+      <p><strong>Description:</strong> <span id="part-desc">---</span></p>
+      <p><strong>Price:</strong> ₹<span id="product-price">---</span></p>
+    </div>
+  </div>
+
+  <script>
+    // QR Code Scanner
+    function onScanSuccess(decodedText, decodedResult) {
+      document.getElementById("username").value = decodedText;
+      alert("QR Code scanned: " + decodedText);
+    }
+
+    function onScanError(errorMessage) {
+      console.warn("QR Scan Error:", errorMessage);
+    }
+
+    const html5QrCode = new Html5Qrcode("qr-reader");
+    html5QrCode.start(
+      { facingMode: "environment" },
+      {
+        fps: 10,
+        qrbox: 250
+      },
+      onScanSuccess,
+      onScanError
+    );
+
+    // Login Handler
+    function handleLogin(event) {
+      event.preventDefault();
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value.trim();
+
+      // Example credentials
+      if (username === "admin" && password === "1234") {
+        document.getElementById("part-code").textContent = "MN-AT-001";
+        document.getElementById("part-desc").textContent = "Auto Sensor Module";
+        document.getElementById("product-price").textContent = "2,499";
+        document.getElementById("product-info").style.display = "block";
+      } else {
+        alert("Invalid username or password.");
+      }
+    }
+  </script>
+</body>
+</html>
